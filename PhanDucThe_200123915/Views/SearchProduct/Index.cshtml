@@ -1,0 +1,40 @@
+﻿
+@{
+    ViewBag.Title = "Index";
+}
+
+@model PhanDucThe_200123915.ModelViews.DsSanPham
+
+<style>
+    .wrap {
+        display: flex;
+        justify-content: space-evenly;
+        flex-wrap: wrap;
+    }
+
+        .wrap .item {
+            padding: 10px 10px;
+            margin-left: auto;
+            margin-right: auto;
+            display: flex;
+            flex-direction: column;
+        }
+
+            .wrap .item img {
+                width: 150px;
+                height: 250px;
+                object-fit: cover;
+            }
+</style>
+
+<div class="wrap">
+    @foreach (var item in @Model.DanhSachSanPham)
+    {
+        <div class="item">
+            <img src="@item.Hinh" />
+            <p>Giá: @item.Gia</p>
+            <a href="@Url.Action("Index", "ChiTietSanPham", new {id = item.MaSanPham})">Chi tiết</a>
+        </div>
+    }
+</div>
+
